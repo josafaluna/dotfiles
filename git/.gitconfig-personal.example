@@ -1,0 +1,4 @@
+# Copie para ~/.gitconfig-personal (ou rode ./bootstrap.sh --git)
+[user]
+	name = Josafá Luna
+	email = seu-email-pessoal@exemplo.com

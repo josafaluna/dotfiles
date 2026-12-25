@@ -1,0 +1,35 @@
+[init]
+	defaultBranch = main
+
+[core]
+	editor = code
+	excludesfile = ~/.gitignore_global
+
+[pull]
+	rebase = false
+
+[credential]
+	helper = osxkeychain
+
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+
+[alias]
+	s = !git status -s
+	c = !git add --all && git commit -m
+	l = !git log --pretty=format:'%C(blue)%h%C(red)%d %C(white)%s - %C(cyan)%cn, %C(green)%cr'
+
+# Identidade padrão (pessoal — arquivo local fora do Git)
+[include]
+	path = ~/.gitconfig-personal
+
+# Projetos pessoais (~/Projetos/Josafa/)
+[includeIf "gitdir:~/Projetos/Josafa/"]
+	path = ~/.gitconfig-personal
+
+# Projetos de trabalho (~/Projetos/Masterdom/)
+[includeIf "gitdir:~/Projetos/Masterdom/"]
+	path = ~/.gitconfig-work

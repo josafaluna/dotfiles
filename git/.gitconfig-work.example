@@ -1,0 +1,9 @@
+# Copie para ~/.gitconfig-work (ou rode ./bootstrap.sh --git)
+[user]
+	name = Josafá Luna
+	email = seu-email@empresa.com
+
+# Redireciona automaticamente remotes git@github.com: dentro de ~/Projetos/Masterdom/
+# para o alias SSH `github-work` (~/.ssh/id_github_work), sem afetar remotes do GitLab.
+[url "git@github-work:"]
+	insteadOf = git@github.com:

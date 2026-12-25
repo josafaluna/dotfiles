@@ -1,0 +1,6 @@
+.DS_Store
+*.bak
+*.swp
+.secrets
+.env
+.env.local
