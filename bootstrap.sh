@@ -3,10 +3,17 @@ set -euo pipefail
 
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 STOW_PACKAGES=(zsh starship git ssh karabiner macos)
+HOMEBREW_READY=false
 
 info() { printf '\n==> %s\n' "$1"; }
 ok()   { printf '✅ %s\n' "$1"; }
 warn() { printf '⚠️  %s\n' "$1"; }
+
+flush_stdin() {
+  if [ -t 0 ]; then
+    perl -MPOSIX -e 'POSIX::tcflush(0, POSIX::TCIFLUSH)' 2>/dev/null || true
+  fi
+}
 
 usage() {
   cat <<'EOF'
@@ -29,6 +36,10 @@ EOF
 # 1. Homebrew + Brewfile
 # -----------------------------------------------------------------------------
 setup_homebrew() {
+  if [ "$HOMEBREW_READY" = "true" ]; then
+    return 0
+  fi
+
   if command -v brew &>/dev/null; then
     ok "Homebrew já instalado em $(brew --prefix)"
   elif [ -x "/opt/homebrew/bin/brew" ]; then
@@ -47,6 +58,8 @@ setup_homebrew() {
     fi
     ok "Homebrew instalado."
   fi
+
+  HOMEBREW_READY=true
 }
 
 install_brewfile() {
@@ -185,6 +198,7 @@ setup_git_identities() {
     ok "Identidade pessoal já existe em ~/.gitconfig-personal."
   else
     echo "📝 Criando ~/.gitconfig-personal (fora do Git):"
+    flush_stdin
     printf "Nome completo [Josafá Luna]: "
     read -r personal_name
     personal_name="${personal_name:-Josafá Luna}"
@@ -206,6 +220,7 @@ EOF
   if [ -f "$HOME/.gitconfig-work" ]; then
     ok "Identidade de trabalho já existe em ~/.gitconfig-work."
   else
+    flush_stdin
     printf "Deseja configurar ~/.gitconfig-work (~/Projetos/Masterdom) agora? [S/n] "
     read -r setup_work
     if [[ ! "$setup_work" =~ ^[nN]$ ]]; then
@@ -249,6 +264,7 @@ apply_macos() {
     return 0
   fi
 
+  flush_stdin
   printf "\nDeseja aplicar as preferências do macOS (~/.macos) agora? [s/N] "
   read -r answer
   if [[ "$answer" =~ ^[sSyY]$ ]]; then

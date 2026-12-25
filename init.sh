@@ -8,6 +8,10 @@ info() { printf '\n==> %s\n' "$1"; }
 ok()   { printf '✅ %s\n' "$1"; }
 warn() { printf '⚠️  %s\n' "$1"; }
 
+flush_tty() {
+  perl -MPOSIX -e 'POSIX::tcflush(0, POSIX::TCIFLUSH)' </dev/tty 2>/dev/null || true
+}
+
 # -----------------------------------------------------------------------------
 # 1. Xcode Command Line Tools
 # -----------------------------------------------------------------------------
@@ -45,6 +49,7 @@ generate_ssh_key() {
   fi
 
   if [ "$optional" = "true" ]; then
+    flush_tty
     printf "Deseja gerar a chave SSH para %s agora? [s/N] " "$label"
     read -r answer </dev/tty
     if [[ ! "$answer" =~ ^[sSyY]$ ]]; then
@@ -54,6 +59,7 @@ generate_ssh_key() {
   fi
 
   echo "🔑 Gerando chave SSH para $label ($key_path)..."
+  flush_tty
   printf "Digite o email para a chave (%s): " "$label"
   read -r email </dev/tty
 
@@ -66,6 +72,7 @@ generate_ssh_key() {
   echo "   Cole em: $settings_url"
   open "$settings_url" 2>/dev/null || true
 
+  flush_tty
   printf "Pressione Enter após adicionar a chave no navegador..."
   read -r _ </dev/tty
 }
