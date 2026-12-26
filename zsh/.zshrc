@@ -47,13 +47,26 @@ plugins=(
 
 [ -s "$ZSH/oh-my-zsh.sh" ] && source "$ZSH/oh-my-zsh.sh"
 
+# Histórico (depois do Oh My Zsh, que define os próprios valores)
+HISTSIZE=100000
+SAVEHIST=100000
+setopt HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS
+
+# Setas ↑/↓ buscam no histórico pelo texto já digitado
+if (( $+widgets[history-substring-search-up] )); then
+  bindkey '^[[A' history-substring-search-up
+  bindkey '^[[B' history-substring-search-down
+  bindkey '^[OA' history-substring-search-up
+  bindkey '^[OB' history-substring-search-down
+fi
+
 # -----------------------------------------------------------------------------
 # 4. Locale, Editor e Segredos
 # -----------------------------------------------------------------------------
 export LANG="en_US.UTF-8"
 export LC_ALL="en_US.UTF-8"
-export EDITOR="code"
-export VISUAL="code"
+export EDITOR="code --wait"
+export VISUAL="code --wait"
 
 [ -f "$HOME/.secrets" ] && source "$HOME/.secrets"
 
@@ -230,3 +243,7 @@ cleancache() {
 # 9. Prompt (Starship deve ser sempre o último)
 # -----------------------------------------------------------------------------
 has starship && eval "$(starship init zsh)"
+
+# Mantém ~/.local/bin em primeiro no PATH, sem entradas repetidas
+typeset -U path
+path=("$HOME/.local/bin" $path)

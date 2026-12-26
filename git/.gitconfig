@@ -2,7 +2,7 @@
 	defaultBranch = main
 
 [core]
-	editor = code
+	editor = code --wait
 	excludesfile = ~/.gitignore_global
 
 [pull]

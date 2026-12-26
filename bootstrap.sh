@@ -105,6 +105,11 @@ setup_shell() {
   install_omz_plugin "zsh-syntax-highlighting" "https://github.com/zsh-users/zsh-syntax-highlighting.git"
   install_omz_plugin "zsh-history-substring-search" "https://github.com/zsh-users/zsh-history-substring-search.git"
 
+  # Evita o aviso "insecure directories" do compinit (exigido pelo zsh-completions)
+  local brew_share
+  brew_share="$(brew --prefix)/share"
+  [ -d "$brew_share" ] && chmod go-w "$brew_share"
+
   if command -v fnm &>/dev/null; then
     eval "$(fnm env --shell bash)"
     fnm install --lts
